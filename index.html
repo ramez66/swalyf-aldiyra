@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سواليف الديرة | المطعم الشعبي الأصيل في الرياض</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#8B4513', // لون بني تراثي
+                            secondary: '#D2691E', // لون بني فاتح
+                            accent: '#A0522D', // لون خشبي
+                            gold: '#DAA520',  // ذهبي تراثي
+                            dark: '#5D4037',
+                            light: '#F5E6D3'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'fadeIn': 'fadeIn 0.5s ease-in-out',
+                        'slideIn': 'slideIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(-10px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #F5E6D3; }
+        h1, h2, h3, h4 { font-family: 'Cairo', sans-serif; }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .offer-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .countdown-digit {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* تأثيرات جديدة */
+        .floating-button {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-overlay {
+            backdrop-filter: blur(5px);
+        }
+        
+        /* أنماط تراثية */
+        .heritage-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark antialiased heritage-pattern">
+
+    <!-- شريط الإشعارات العاجلة -->
+    <div class="bg-gradient-to-r from-brand-primary to-brand-accent text-white py-3 text-center font-bold relative" id="urgentAlert">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2">
+            <div class="flex items-center">
+                <i class="fa-solid fa-bullhorn ml-2"></i>
+                <span>عروض اليوم: خصم 15% على الطلبات الجماعية فوق 100 ريال - استخدم الكود:</span>
+                <span class="bg-brand-gold text-black px-3 py-1 rounded-lg mx-2 font-bold text-lg">SWALIEF15</span>
+            </div>
+            <button onclick="closeAlert()" class="absolute left-4 text-2xl hover:text-yellow-300 transition">&times;</button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="bg-white shadow-lg sticky top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center text-2xl border-2 border-brand-gold shadow-md">
+                        <i class="fa-solid fa-utensil-spoon"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl font-extrabold text-brand-primary font-heading leading-none">سواليف الديرة</span>
+                        <span class="text-xs text-brand-gold font-bold tracking-wider">المطعم الشعبي الأصيل</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-brand-primary font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-home"></i> الرئيسية
+                    </a>
+                    <a href="#offers" class="text-red-600 hover:text-red-700 font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-fire"></i> العروض
+                    </a>
+                    <a href="#menu" class="text-gray-700 hover:text-brand-primary font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-utensils"></i> القائمة
+                    </a>
+                    <a href="#traditional" class="text-gray-700 hover:text-brand-primary font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-mortar-pestle"></i> الأكلات الشعبية
+                    </a>
+                    <a href="#branches" class="text-gray-700 hover:text-brand-primary font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot"></i> الموقع
+                    </a>
+                    <a href="#contact" class="text-gray-700 hover:text-brand-primary font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-phone"></i> اتصل بنا
+                    </a>
+                    
+                    <a href="https://wa.me/966505336690" class="bg-brand-primary hover:bg-brown-800 text-white px-6 py-2.5 rounded-full font-bold transition shadow-lg flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> اطلب الآن
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-brand-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-base font-bold text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-home"></i> الرئيسية
+                </a>
+                <a href="#offers" class="block px-3 py-3 text-base font-bold text-red-600 hover:bg-red-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-fire"></i> العروض
+                </a>
+                <a href="#menu" class="block px-3 py-3 text-base font-bold text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-utensils"></i> قائمة الطعام
+                </a>
+                <a href="#traditional" class="block px-3 py-3 text-base font-bold text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-mortar-pestle"></i> الأكلات الشعبية
+                </a>
+                <a href="#branches" class="block px-3 py-3 text-base font-bold text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot"></i> موقعنا
+                </a>
+                <a href="#contact" class="block px-3 py-3 text-base font-bold text-gray-700 hover:bg-gray-50 rounded-lg flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> تواصل معنا
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center relative pt-20">
+        <div class="text-center text-white px-4 max-w-4xl mx-auto z-10">
+            <div class="inline-block bg-brand-gold text-black px-6 py-2 rounded-full text-sm font-bold mb-6 shadow-lg transform -rotate-2">
+                <i class="fa-solid fa-star"></i> الطعم الأصيل منذ سنوات
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-lg">
+                مطعم سواليف الديرة <br>
+                <span class="text-brand-gold">نكهة تراثية أصيلة</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-100 font-medium max-w-2xl mx-auto drop-shadow-md">
+                نقدم لكم أشهر الأكلات السعودية الشعبية بأسلوب تراثي أصيل في قلب الرياض.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="px-8 py-4 bg-brand-primary hover:bg-brown-700 text-white rounded-full font-bold text-lg transition shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-utensils"></i> تصفح قائمة الطعام
+                </a>
+                <a href="#branches" class="px-8 py-4 bg-white hover:bg-gray-100 text-brand-primary rounded-full font-bold text-lg transition shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot"></i> زورونا في الملقا
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 w-full overflow-hidden leading-none rotate-180">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[50px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-brand-light"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- قسم العروض -->
+    <section id="offers" class="py-16 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-2">عروضنا المميزة</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded"></div>
+                <p class="text-gray-600 mt-4 text-lg">وجبات التوفير لك ولعائلتك</p>
+            </div>
+
+            <!-- مؤقت العروض -->
+            <div class="bg-gradient-to-r from-brand-primary to-brand-accent text-white p-4 rounded-xl max-w-md mx-auto mb-10 text-center shadow-lg">
+                <p class="font-bold mb-2 text-lg"><i class="fa-solid fa-clock ml-2"></i> ينتهي العرض خلال:</p>
+                <div id="countdown" class="flex justify-center gap-3 text-2xl font-bold">
+                    <div class="bg-white text-brand-primary px-3 py-2 rounded-lg"><span id="hours" class="countdown-digit">02</span></div>
+                    <span class="text-white self-center">:</span>
+                    <div class="bg-white text-brand-primary px-3 py-2 rounded-lg"><span id="minutes" class="countdown-digit">30</span></div>
+                    <span class="text-white self-center">:</span>
+                    <div class="bg-white text-brand-primary px-3 py-2 rounded-lg"><span id="seconds" class="countdown-digit">45</span></div>
+                </div>
+                <p class="text-sm mt-2 text-yellow-200">سارع بالطلب قبل انتهاء العرض</p>
+            </div>
+
+            <!-- بطاقات العروض -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-transparent hover:border-brand-gold transition relative group">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white px-4 py-1 rounded-bl-lg font-bold z-10 offer-badge">عرض عائلي</div>
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=800&auto=format&fit=crop" alt="وجبة عائلية" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">الوجبة العائلية الشعبية</h3>
+                        <p class="text-gray-500 text-sm mb-4">كبسة دجاج + مرقوق لحم + سلطات + مشروبات.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 line-through text-sm">180 ريال</span>
+                            <span class="text-brand-primary font-bold text-xl">150 ريال</span>
+                        </div>
+                        <button class="w-full mt-4 bg-brand-gold hover:bg-yellow-600 text-white font-bold py-2 rounded-lg transition" onclick="orderOffer('الوجبة العائلية الشعبية')">اطلب العرض</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-transparent hover:border-brand-gold transition relative group">
+                    <div class="absolute top-0 right-0 bg-brand-primary text-white px-4 py-1 rounded-bl-lg font-bold z-10">الأكثر طلباً</div>
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" alt="مقبلات" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">سفرة المقبلات</h3>
+                        <p class="text-gray-500 text-sm mb-4">حمص + متبل + بابا غنوج + سلطة + فتوش.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 line-through text-sm">75 ريال</span>
+                            <span class="text-brand-primary font-bold text-xl">60 ريال</span>
+                        </div>
+                        <button class="w-full mt-4 bg-brand-gold hover:bg-yellow-600 text-white font-bold py-2 rounded-lg transition" onclick="orderOffer('سفرة المقبلات')">اطلب العرض</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-transparent hover:border-brand-gold transition relative group">
+                    <div class="absolute top-0 right-0 bg-blue-600 text-white px-4 py-1 rounded-bl-lg font-bold z-10">وجبة فردية</div>
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="فطور" class="w-full h-48 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">وجبة الغداء الكاملة</h3>
+                        <p class="text-gray-500 text-sm mb-4">كبسة دجاج + سلطة + مشروب + حلوى.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 line-through text-sm">45 ريال</span>
+                            <span class="text-brand-primary font-bold text-xl">38 ريال</span>
+                        </div>
+                        <button class="w-full mt-4 bg-brand-gold hover:bg-yellow-600 text-white font-bold py-2 rounded-lg transition" onclick="orderOffer('وجبة الغداء الكاملة')">اطلب العرض</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قائمة الطعام -->
+    <section id="menu" class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-primary font-bold bg-amber-100 px-3 py-1 rounded-full text-sm">قائمة الطعام</span>
+                <h2 class="text-4xl font-extrabold text-brand-dark mt-3">أطباقنا الشهية</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-3">نقدم أشهر الأطباق السعودية الشعبية بأسلوب تراثي أصيل</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-10" id="menuTabs">
+                <button class="bg-brand-primary text-white px-6 py-2 rounded-full font-bold shadow-md transition transform hover:scale-105" onclick="filterMenu('all')">الكل</button>
+                <button class="bg-white text-gray-600 border hover:bg-gray-100 px-6 py-2 rounded-full font-bold transition" onclick="filterMenu('salads')">المقبلات والسلطات</button>
+                <button class="bg-white text-gray-600 border hover:bg-gray-100 px-6 py-2 rounded-full font-bold transition" onclick="filterMenu('appetizers')">المقبلات الساخنة</button>
+                <button class="bg-white text-gray-600 border hover:bg-gray-100 px-6 py-2 rounded-full font-bold transition" onclick="filterMenu('desserts')">الحلويات</button>
+                <button class="bg-white text-gray-600 border hover:bg-gray-100 px-6 py-2 rounded-full font-bold transition" onclick="filterMenu('drinks')">المشروبات</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- المقبلات والسلطات -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 card-hover">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-brand-gold"></i> المقبلات والسلطات
+                    </h3>
+                    <div class="space-y-6 menu-item" data-category="salads">
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">سلطة اللبن بالخيار والنعناع</h4>
+                                    <span class="text-brand-primary font-bold">9.28 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">لبن زبادي مع الخيار والنعناع.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('سلطة اللبن بالخيار والنعناع', 9.28)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="salads">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">السلطة الخضراء</h4>
+                                    <span class="text-brand-primary font-bold">9.28 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">خيار، طماطم، جزر.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('السلطة الخضراء', 9.28)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="salads">
+                            <img src="https://images.unsplash.com/photo-1563379091339-03246963d9d6?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">سلطة الجرجير</h4>
+                                    <span class="text-brand-primary font-bold">13.92 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">جرجير، بصل، دبس رمان.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('سلطة الجرجير', 13.92)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center menu-item" data-category="salads">
+                            <img src="https://images.unsplash.com/photo-1607532941433-304659e8198a?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">سلطة الفتوش</h4>
+                                    <span class="text-brand-primary font-bold">15.08 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">خضار طازج مع قطع خبز مقرمش وصلصة ليمون وزيت زيتون.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('سلطة الفتوش', 15.08)">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المقبلات الساخنة -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 card-hover">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-brand-gold"></i> المقبلات الساخنة
+                    </h3>
+                    <div class="space-y-6 menu-item" data-category="appetizers">
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4">
+                            <img src="https://images.unsplash.com/photo-1529335326900-873f54f8d4b1?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">متبل</h4>
+                                    <span class="text-brand-primary font-bold">15.08 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">باذنجان مشوي مهروس مع طحينة.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('متبل', 15.08)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="appetizers">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">بابا غنوج</h4>
+                                    <span class="text-brand-primary font-bold">15.08 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">باذنجان مشوي مهروس مع طحينة ومكونات إضافية.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('بابا غنوج', 15.08)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="appetizers">
+                            <img src="https://images.unsplash.com/photo-1567254790685-6f6d6e4738fc?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">حمص</h4>
+                                    <span class="text-brand-primary font-bold">13.92 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">حمص مسلوق مهروس مع الطحينة.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('حمص', 13.92)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="appetizers">
+                            <img src="https://images.unsplash.com/photo-1601312378425-02c8d7f202c3?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">ورق عنب (محشي)</h4>
+                                    <span class="text-brand-primary font-bold">15.08 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">ورق عنب محشو بالأرز واللحم.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('ورق عنب (محشي)', 15.08)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center menu-item" data-category="appetizers">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">سمبوسة (جبن/لحم/دجاج)</h4>
+                                    <span class="text-brand-primary font-bold">12.77 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">سمبوسة بالجبن أو اللحم أو الدجاج.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('سمبوسة (جبن/لحم/دجاج)', 12.77)">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الحلويات والمشروبات -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 card-hover">
+                    <h3 class="text-2xl font-bold text-brand-dark mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-mug-hot text-brand-gold"></i> الحلويات والمشروبات
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="desserts">
+                            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">قشطة كراميل</h4>
+                                    <span class="text-brand-primary font-bold">6.96 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">حلى قشطة بالكراميل.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('قشطة كراميل', 6.96)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="desserts">
+                            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">مهلبية بالفستق</h4>
+                                    <span class="text-brand-primary font-bold">6.96 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">حلو مهلبية مع رشّ الفستق.</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('مهلبية بالفستق', 6.96)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="desserts">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">كنافة</h4>
+                                    <span class="text-brand-primary font-bold">4.06 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">كنافة تقليدية (السعر حسب السوق).</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('كنافة', 4.06)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center border-b border-gray-200 pb-4 menu-item" data-category="drinks">
+                            <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">مشروبات غازية</h4>
+                                    <span class="text-brand-primary font-bold">4.06 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">بيبسي، سفن أب، ميرندا… (سعر الكمية الواحدة).</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('مشروبات غازية', 4.06)">أضف للطلب</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center menu-item" data-category="drinks">
+                            <img src="https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=150&auto=format&fit=crop" class="w-20 h-20 rounded-lg object-cover shadow-sm">
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <h4 class="font-bold text-lg">لبن</h4>
+                                    <span class="text-brand-primary font-bold">2.32 ريال</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">لبن طازج (عبوة صغيرة).</p>
+                                <button class="mt-2 text-sm text-brand-gold hover:text-yellow-600 font-bold" onclick="orderItem('لبن', 2.32)">أضف للطلب</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#" class="inline-flex items-center text-brand-primary font-bold border-b-2 border-brand-primary hover:text-brand-gold hover:border-brand-gold transition pb-1">
+                    تحميل القائمة الكاملة PDF <i class="fa-solid fa-file-pdf mr-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأكلات الشعبية -->
+    <section id="traditional" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-primary font-bold bg-amber-100 px-3 py-1 rounded-full text-sm">الأكلات الشعبية</span>
+                <h2 class="text-4xl font-extrabold text-brand-dark mt-3">أطباقنا التراثية الشهيرة</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-3">نقدم مجموعة من أشهر الأطباق الشعبية السعودية النجدية والجنوبية</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1604046167538-cc6cae1d0cac?q=80&w=800&auto=format&fit=crop" alt="مظبي لحم" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">مظبي اللحم</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">لحم مطهو على الحجارة الساخنة بطريقة تقليدية تعطي نكهة فريدة.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=800&auto=format&fit=crop" alt="حنيذ لحم" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">حنيذ اللحم</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">لحم يحمص بالفرن ويقدم مع الأرز بطريقة تقليدية.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop" alt="جريش" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">جريش</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">طبق شعبي من القمح المجروش المطبوخ مع اللحم.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop" alt="مرقوق" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">مرقوق (مرقوق الدلال)</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">معجنات رقيقة مطهوة مع اللحم أو الدجاج والبطاطس.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03246963d9d6?q=80&w=800&auto=format&fit=crop" alt="عريكة" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">عريكة</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">طبق شعبي حلو من الدقيق والسمن والعسل.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-2xl overflow-hidden shadow-sm card-hover group">
+                    <div class="h-56 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1601312378425-02c8d7f202c3?q=80&w=800&auto=format&fit=crop" alt="كبسة دجاج" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 text-white">
+                            <h3 class="text-xl font-bold drop-shadow-md">كبسة بالدجاج</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">الأرز السعودي الشهير مع الدجاج والتوابل المميزة.</p>
+                        <div class="text-brand-primary font-bold text-lg">يطلب حسب الطلب</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-amber-100 border border-amber-200 rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold text-brand-dark mb-4">أطباق إضافية</h3>
+                <p class="text-gray-700 mb-4">نقدم أيضًا: لحسة، غُرسان (قُرصان)، طواجن اللحم والدجاج بالكثير من الخضار، مقصود (لحم مفروم مطهو بالمرق)، وأطباق جماعية كبيرة.</p>
+                <p class="text-brand-primary font-bold">جميع الأطباق الشعبية تطلب حسب الطلب وقد لا تُدرج أسعارها في المنيو العادي</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفروع والموقع -->
+    <section id="branches" class="py-20 bg-brand-light relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary opacity-5 rounded-bl-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-brand-dark mb-4">موقعنا</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">فرعنا الوحيد والأصلي في الرياض، نلتزم بالأصالة والجودة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-64 bg-gray-200 relative">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.464183045202!2d46.625151!3d24.713606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sKing%20Salman%20Rd%2C%20Al%20Malqa%2C%20Riyadh%2013577%2C%20Saudi%20Arabia!5e0!3m2!1sen!2s!4v1648821234567!5m2!1sen!2s" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 text-brand-dark">فرع الملقا - الرياض</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-brand-primary mt-1"></i>
+                                <p class="text-gray-600">طريق الملك سلمان بن عبد العزيز، حي الملقا، الرياض (خلف مطعم الكاتم)</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-brand-primary"></i>
+                                <p class="text-gray-600">ساعات العمل: يوميًا من 12:00 ظهرًا حتى 12:00 منتصف الليل</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-phone text-brand-primary"></i>
+                                <p class="text-gray-600 font-bold">0505336690</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-3">
+                            <a href="https://maps.google.com/maps?q=طريق+الملك+سلمان+بن+عبد+العزيز،+حي+الملقا،+الرياض" target="_blank" class="border border-brand-primary text-brand-primary py-3 rounded-lg text-center font-bold hover:bg-amber-50 transition">
+                                <i class="fa-solid fa-map ml-2"></i> فتح الخريطة
+                            </a>
+                            <a href="tel:0505336690" class="bg-brand-primary text-white py-3 rounded-lg text-center font-bold hover:bg-brown-700 transition">
+                                <i class="fa-solid fa-phone ml-2"></i> اتصل الآن
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="bg-white rounded-2xl p-8 shadow-lg mb-8">
+                        <h3 class="text-2xl font-bold mb-6 text-brand-dark">معلومات عامة</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800 mb-2">تقييمات العملاء</h4>
+                                <p class="text-gray-600">يشير موقع الرياض سيتي إلى أن سواليف الديرة يحظى بشعبية جيدة بين المطاعم الشعبية في الرياض، كما أن نظافة المكان وجودة الطعام تُعدّ من أبرز نقاط قوته.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800 mb-2">نقاط القوة</h4>
+                                <ul class="text-gray-600 space-y-2">
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> تنوع كبير في قائمة الأطباق</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> أسعار معقولة</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> تقييمات إيجابية من العملاء</li>
+                                    <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> جودة الخدمة والأطباق التقليدية</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-100 border border-amber-200 rounded-2xl p-6">
+                        <h4 class="font-bold text-lg text-gray-800 mb-3">حسابات التواصل الاجتماعي</h4>
+                        <div class="flex gap-4">
+                            <a href="https://instagram.com/swaliefaldira" target="_blank" class="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-lg hover:shadow-md transition">
+                                <i class="fa-brands fa-instagram"></i> الإنستغرام
+                            </a>
+                            <a href="#" class="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:shadow-md transition">
+                                <i class="fa-brands fa-facebook"></i> فيسبوك
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-600">حتى الآن يمتلك مطعم سواليف الديرة فرعًا رئيسيًا واحدًا في حي الملقا بالرياض. لا توجد معلومات رسمية عن فروع أخرى.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="py-12 bg-gradient-to-r from-brand-primary to-brand-accent text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <i class="fa-solid fa-utensil-spoon text-4xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-bold text-xl mb-2">أطباق تراثية أصيلة</h3>
+                    <p class="text-amber-100 text-sm">نقدم الأكلات السعودية النجدية والجنوبية التقليدية.</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-star text-4xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-bold text-xl mb-2">جودة عالية</h3>
+                    <p class="text-amber-100 text-sm">نلتزم بأعلى معايير الجودة والنظافة في التحضير.</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-clock text-4xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-bold text-xl mb-2">خدمة متواصلة</h3>
+                    <p class="text-amber-100 text-sm">نعمل 12 ساعة يوميًا لتلبية طلباتكم.</p>
+                </div>
+                <div class="p-4">
+                    <i class="fa-solid fa-hand-holding-heart text-4xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-bold text-xl mb-2">أسعار مناسبة</h3>
+                    <p class="text-amber-100 text-sm">نقدم أطباقاً مميزة بأسعار تناسب الجميع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section id="contact" class="py-20 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6 font-heading">تواصل معنا</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">لديك استفسار؟ ترغب في حجز طلب كبير لمناسبة؟ نحن هنا لخدمتك.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-brand-gold text-xl shadow-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-xs">الهاتف الرئيسي</p>
+                                <span class="text-lg font-bold" dir="ltr">0505336690</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-brand-gold text-xl shadow-lg">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-xs">واتساب الطلبات</p>
+                                <span class="text-lg font-bold" dir="ltr">0505336690</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-brand-gold text-xl shadow-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-xs">العنوان</p>
+                                <span>طريق الملك سلمان، حي الملقا، الرياض</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl text-gray-800 shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-brand-dark">أرسل رسالة</h3>
+                    <form onsubmit="submitForm(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2 text-gray-700">الاسم الكريم</label>
+                            <input type="text" id="name" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition" placeholder="محمد أحمد" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2 text-gray-700">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition" placeholder="05xxxxxxxx" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-2 text-gray-700">الرسالة</label>
+                            <textarea id="message" rows="3" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 focus:border-brand-primary focus:ring-1 focus:ring-brand-primary outline-none transition" placeholder="اكتب تفاصيل طلبك أو ملاحظتك هنا..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-primary hover:bg-brown-800 text-white font-bold py-3 rounded-lg transition shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                            إرسال الآن
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="bg-black text-gray-400 py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-utensil-spoon text-brand-gold text-2xl"></i>
+                <span class="text-xl font-bold text-white">سواليف الديرة</span>
+            </div>
+            
+            <p class="text-sm">جميع الحقوق محفوظة &copy; 2024 مطعم سواليف الديرة - الرياض</p>
+            
+            <div class="flex gap-4">
+                <a href="https://www.facebook.com/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com/swaliefaldira" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://twitter.com/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-6 text-center text-xs text-gray-500">
+            <p>المصادر: تم الاستعانة بمصادر متعددة، أهمها صفحة دليل المطاعم "رياض سيتي" وصفحة قائمة "ذا شفز" للمطعم للحصول على تفاصيل القائمة والوصف، بالإضافة إلى صفحات تواصل اجتماعي رسمية للمطعم.</p>
+        </div>
+    </footer>
+
+    <!-- الأزرار العائمة -->
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col gap-4">
+        <a href="https://wa.me/966505336690" 
+           class="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition animate-bounce floating-button"
+           title="اطلب عبر واتساب">
+           <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        
+        <button onclick="scrollToTop()" 
+                id="backToTop"
+                class="w-14 h-14 bg-brand-primary text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition hidden floating-button"
+                title="العودة للأعلى">
+           <i class="fa-solid fa-arrow-up text-xl"></i>
+        </button>
+    </div>
+
+    <!-- سلة الطلبات -->
+    <div id="cartModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-end p-4">
+        <div class="bg-white h-full w-full max-w-md rounded-lg shadow-2xl animate-slideIn">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-brand-dark">سلة الطلبات</h3>
+                    <button onclick="closeCart()" class="text-2xl text-gray-400 hover:text-gray-700">&times;</button>
+                </div>
+                
+                <div id="cartItems" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                    <!-- تظهر العناصر هنا -->
+                </div>
+                
+                <div class="border-t border-gray-200 pt-4">
+                    <div class="flex justify-between mb-4">
+                        <span class="font-bold">المجموع:</span>
+                        <span id="cartTotal" class="font-bold text-brand-primary text-xl">0 ريال</span>
+                    </div>
+                    
+                    <button onclick="checkout()" class="w-full bg-brand-primary hover:bg-brown-700 text-white py-3 rounded-lg font-bold transition shadow-md">
+                        إتمام الطلب عبر واتساب <i class="fa-brands fa-whatsapp mr-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // المتغيرات العامة
+        let cart = [];
+        let countdownInterval;
+
+        // إظهار وإخفاء قائمة الجوال
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // إغلاق شريط الإشعارات
+        function closeAlert() {
+            document.getElementById('urgentAlert').style.display = 'none';
+        }
+
+        // تأثير القائمة عند التمرير
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-white/95', 'backdrop-blur-sm');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-white/95', 'backdrop-blur-sm');
+            }
+            
+            // زر العودة للأعلى
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('hidden');
+            } else {
+                backToTop.classList.add('hidden');
+            }
+        });
+
+        // العودة للأعلى
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // تصفية قائمة الطعام
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const buttons = document.querySelectorAll('#menuTabs button');
+            
+            // تحديث أزرار التبويب
+            buttons.forEach(btn => {
+                if (btn.textContent.includes('الكل') && category === 'all') {
+                    btn.classList.add('bg-brand-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                } else if (btn.textContent.includes('المقبلات والسلطات') && category === 'salads') {
+                    btn.classList.add('bg-brand-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                } else if (btn.textContent.includes('المقبلات الساخنة') && category === 'appetizers') {
+                    btn.classList.add('bg-brand-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                } else if (btn.textContent.includes('الحلويات') && category === 'desserts') {
+                    btn.classList.add('bg-brand-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                } else if (btn.textContent.includes('المشروبات') && category === 'drinks') {
+                    btn.classList.add('bg-brand-primary', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-600');
+                } else {
+                    btn.classList.remove('bg-brand-primary', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-600');
+                }
+            });
+            
+            // تصفية العناصر
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.parentElement.style.display = '';
+                } else {
+                    item.parentElement.style.display = 'none';
+                }
+            });
+        }
+
+        // مؤقت العروض
+        function startCountdown() {
+            let hours = 2;
+            let minutes = 30;
+            let seconds = 45;
+
+            countdownInterval = setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        if (hours === 0) {
+                            clearInterval(countdownInterval);
+                            return;
+                        }
+                        hours--;
+                        minutes = 59;
+                    } else {
+                        minutes--;
+                    }
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // نظام السلة
+        function orderItem(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            showNotification(`تمت إضافة ${name} إلى السلة`);
+        }
+
+        function orderOffer(offerName) {
+            let price = 0;
+            switch(offerName) {
+                case 'الوجبة العائلية الشعبية': price = 150; break;
+                case 'سفرة المقبلات': price = 60; break;
+                case 'وجبة الغداء الكاملة': price = 38; break;
+            }
+            
+            cart.push({ name: offerName, price });
+            updateCart();
+            showNotification(`تمت إضافة ${offerName} إلى السلة`);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center border-b pb-3';
+                itemDiv.innerHTML = `
+                    <div class="flex-1">
+                        <h4 class="font-bold">${item.name}</h4>
+                        <p class="text-sm text-gray-500">${item.price.toFixed(2)} ريال</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 mr-2">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(itemDiv);
+            });
+            
+            cartTotal.textContent = `${total.toFixed(2)} ريال`;
+            
+            // إظهار سلة التسوق تلقائياً إذا كانت تحتوي على عناصر
+            if (cart.length > 0) {
+                document.getElementById('cartModal').classList.remove('hidden');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+            if (cart.length === 0) {
+                closeCart();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فارغة، أضف بعض العناصر أولاً');
+                return;
+            }
+            
+            let message = 'السلام عليكم، أريد طلب من مطعم سواليف الديرة:\n\n';
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `- ${item.name}: ${item.price.toFixed(2)} ريال\n`;
+                total += item.price;
+            });
+            
+            message += `\nالمجموع: ${total.toFixed(2)} ريال`;
+            message += `\n\nالاسم: ________`;
+            message += `\nالعنوان: ________`;
+            message += `\nالهاتف: ________`;
+            
+            const whatsappUrl = `https://wa.me/966505336690?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            cart = [];
+            updateCart();
+            closeCart();
+        }
+
+        // إشعارات
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-brand-primary text-white p-4 rounded-lg shadow-xl z-50 animate-slideIn';
+            notification.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // إرسال نموذج الاتصال
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            // هنا يمكن إضافة كود إرسال البيانات للخادم
+            showNotification('شكراً لتواصلك مع مطعم سواليف الديرة! سنرد عليك في أقرب وقت');
+            
+            // إعادة تعيين النموذج
+            event.target.reset();
+        }
+
+        // إغلاق سلة التسوق
+        function closeCart() {
+            document.getElementById('cartModal').classList.add('hidden');
+        }
+
+        // تهيئة الموقع عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            startCountdown();
+            
+            // إضافة زر سلة التسوق
+            const cartButton = document.createElement('button');
+            cartButton.className = 'fixed bottom-24 left-6 w-14 h-14 bg-brand-gold text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition floating-button z-50';
+            cartButton.innerHTML = '<i class="fa-solid fa-shopping-cart text-xl"></i>';
+            cartButton.onclick = () => {
+                if (cart.length > 0) {
+                    document.getElementById('cartModal').classList.remove('hidden');
+                } else {
+                    showNotification('السلة فارغة، أضف بعض العناصر أولاً');
+                }
+            };
+            document.body.appendChild(cartButton);
+            
+            // إغلاق سلة التسوق بالنقر خارجها
+            document.getElementById('cartModal').addEventListener('click', function(e) {
+                if (e.target.id === 'cartModal') {
+                    closeCart();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
